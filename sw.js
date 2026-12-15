@@ -1,4 +1,4 @@
-const CACHE = "foto-countdown-v4";
+const CACHE = "foto-countdown-v5";
 
 const ASSETS = [
   "./",
@@ -30,17 +30,21 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  // Nur eigene Dateien behandeln. Supabase (API, Storage) und CDN gehen direkt ins Netz,
+  // damit der Datenabgleich nie veraltete Antworten aus dem Cache bekommt.
+  if (event.request.method !== "GET" || url.origin !== location.origin) return;
 
+  // Network-first: neue Versionen kommen sofort an, der Cache dient nur offline.
   event.respondWith(
-    caches.match(event.request).then(hit =>
-      hit || fetch(event.request).then(response => {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache =>
-          cache.put(event.request, copy)
-        );
+    fetch(event.request)
+      .then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        }
         return response;
       })
-    )
+      .catch(() => caches.match(event.request))
   );
 });
