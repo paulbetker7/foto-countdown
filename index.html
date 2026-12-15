@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Dein persönlicher Foto-Countdown">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Foto-Countdown</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><p class="eyebrow">DEIN PERSÖNLICHER BEGLEITER</p><h1>Foto-Countdown</h1></div>
+      <button id="settingsBtn" class="icon-btn" aria-label="Einstellungen">⚙</button>
+    </header>
+
+    <section class="hero card">
+      <div class="hero-photo" id="heroPhoto">
+        <div class="photo-placeholder"><span>▧</span><p>Füge deine Fotos hinzu</p></div>
+        <div class="photo-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow light" id="phaseLabel">NÄCHSTES EREIGNIS</p>
+          <h2 id="eventTitle">Noch kein Ereignis</h2>
+          <div class="countdown" id="countdown">--:--:--</div>
+          <p class="hero-subtitle" id="eventSubtitle">Lege dein erstes Ereignis an.</p>
+        </div>
+      </div>
+      <div class="hero-footer"><span id="photoStatus">Noch keine Fotos gespeichert</span><span>Foto-Wechsel: 30 Min.</span></div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">DEINE GALERIE</p><h2>Fotos</h2></div>
+        <label class="button primary" for="photoInput">＋ Fotos wählen</label>
+        <input id="photoInput" type="file" accept="image/*" multiple hidden>
+      </div>
+      <p class="hint">Bis zu 20 Bilder. Eine neue Auswahl ersetzt die bisherige Fotoliste.</p>
+      <div id="photoGrid" class="photo-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">DEINE PLANUNG</p><h2>Ereignisse</h2></div>
+        <button id="addEventBtn" class="button primary">＋ Termin</button>
+      </div>
+      <div id="eventList" class="event-list"></div>
+    </section>
+
+    <section class="section tools">
+      <div class="section-heading"><div><p class="eyebrow">DATEN & TESTS</p><h2>Verwaltung</h2></div></div>
+      <div class="tool-row">
+        <button id="testBtn" class="button secondary">Zwei Testtermine</button>
+        <button id="exportBtn" class="button secondary">Daten exportieren</button>
+        <label class="button secondary" for="importInput">Daten importieren</label>
+        <input id="importInput" type="file" accept="application/json,.json" hidden>
+      </div>
+      <p class="hint">Die Daten liegen zunächst nur auf diesem Gerät. Über Export und Import kannst du sie auf weitere iPhones übertragen.</p>
+    </section>
+    <footer>Foto-Countdown · Deine Daten bleiben auf deinem Gerät.</footer>
+  </main>
+
+  <dialog id="eventDialog">
+    <form id="eventForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">NEUER EINTRAG</p><h2>Ereignis anlegen</h2></div><button type="button" class="icon-btn" id="closeDialog">✕</button></div>
+      <label>Titel<input id="titleInput" maxlength="80" placeholder="Zum Beispiel: Urlaub" required></label>
+      <label>Beginn<input id="startInput" type="datetime-local" required></label>
+      <label>Ende<input id="endInput" type="datetime-local" required></label>
+      <p class="form-error" id="formError"></p>
+      <button class="button primary full" type="submit">Speichern</button>
+    </form>
+  </dialog>
+  <dialog id="settingsDialog">
+    <div class="dialog-heading"><div><p class="eyebrow">APP</p><h2>Einstellungen</h2></div><button class="icon-btn" id="closeSettings">✕</button></div>
+    <p class="hint">Diese Version speichert Termine und Fotos lokal in deinem Browser. Für mehrere Geräte gibt es zunächst den Datenexport und -import.</p>
+    <button class="button secondary full" id="installHelp">Installationshinweise</button>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
