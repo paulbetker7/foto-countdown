@@ -56,9 +56,9 @@
         <label class="button secondary" for="importInput">Daten importieren</label>
         <input id="importInput" type="file" accept="application/json,.json" hidden>
       </div>
-      <p class="hint">Die Daten liegen zunächst nur auf diesem Gerät. Über Export und Import kannst du sie auf weitere iPhones übertragen.</p>
+      <p class="hint">Gemeinsame Online-Daten: Alle Personen mit diesem Link können Termine und Fotos ansehen, hinzufügen und löschen.</p>
     </section>
-    <footer>Foto-Countdown · Deine Daten bleiben auf deinem Gerät.</footer>
+    <footer>Foto-Countdown · Gemeinsame Online-Daten</footer>
   </main>
 
   <dialog id="eventDialog">
@@ -73,10 +73,12 @@
   </dialog>
   <dialog id="settingsDialog">
     <div class="dialog-heading"><div><p class="eyebrow">APP</p><h2>Einstellungen</h2></div><button class="icon-btn" id="closeSettings">✕</button></div>
-    <p class="hint">Diese Version speichert Termine und Fotos lokal in deinem Browser. Für mehrere Geräte gibt es zunächst den Datenexport und -import.</p>
+    <p class="hint">Die Daten werden mit allen Personen geteilt, die diesen Link öffnen. Jeder mit dem Link kann sie bearbeiten.</p>
     <button class="button secondary full" id="installHelp">Installationshinweise</button>
   </dialog>
   <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

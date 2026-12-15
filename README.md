@@ -1,40 +1,35 @@
-# Foto-Countdown PWA
+# Foto-Countdown – gemeinsame Online-Version
 
-Eine lokale Progressive Web App als Web-Umsetzung der SwiftUI-App.
+Diese Version synchronisiert Termine und Fotos zwischen allen Personen, die denselben Link öffnen. Sie verwendet Supabase (Datenbank + Storage). GitHub Pages bleibt das kostenlose Hosting der App.
 
-## Funktionen
-- Ereignisse mit Titel, Start und Ende
-- Countdown bis zum nächsten Ereignis
-- Laufendes Ereignis hat Vorrang und zeigt 00:00:00
-- Fotos lokal im Browser speichern (max. 20)
-- Foto-Rotation alle 30 Minuten
-- Testtermine
-- Backup/Restore inklusive Fotos als JSON-Datei
-- Offline-Caching nach dem ersten Laden
+## Wichtig zur Freigabe (Variante A)
+Jeder, der den App-Link kennt, kann Termine und Fotos sehen, hinzufügen und löschen. Es gibt keinen Login. Fotos liegen in einem öffentlichen Storage-Bucket. Teile den Link daher nur mit Personen, denen du diese Bearbeitungsrechte geben möchtest. Die Supabase `anon`/`publishable`-Kennung ist für den Browser vorgesehen; niemals den `service_role`-Schlüssel verwenden.
 
-## Lokal testen
-Service Worker und Installierbarkeit benötigen HTTPS oder `localhost`.
-Im Projektordner z. B.:
+## 1. Supabase-Projekt erstellen
+1. Öffne https://supabase.com und erstelle ein kostenloses Projekt.
+2. Warte, bis das Projekt bereit ist.
+3. Öffne **SQL Editor** → **New query**.
+4. Öffne die Datei `supabase-setup.sql`, kopiere den gesamten Inhalt in den SQL Editor und klicke **Run**.
 
-```bash
-python3 -m http.server 8000
-```
+## 2. Projektwerte in config.js eintragen
+1. Supabase: **Project Settings** → **API** (je nach Oberfläche auch **API Keys**).
+2. Kopiere die **Project URL**.
+3. Kopiere den `anon` / `publishable` Key. Nicht `service_role` oder `secret` verwenden.
+4. Öffne `config.js` und ersetze:
+   - `HIER_SUPABASE_PROJECT_URL_EINTRAGEN` durch die Project URL
+   - `HIER_SUPABASE_ANON_KEY_EINTRAGEN` durch den anon/publishable Key
+5. Speichere die Datei.
 
-Dann am Mac `http://localhost:8000` öffnen. Für Tests auf dem iPhone muss die App über eine HTTPS-Adresse erreichbar sein.
+## 3. Dateien auf GitHub Pages aktualisieren
+Lade alle Dateien und Unterordner dieses Projektordners in dein bestehendes Repository hoch und ersetze die alten Dateien. `index.html`, `app.js`, `config.js`, `styles.css`, `sw.js`, `manifest.webmanifest`, `icon.svg` und `supabase-setup.sql` müssen direkt im Repository-Hauptverzeichnis liegen. `README.md` ist nur eine Anleitung.
 
-## Auf iPhone installieren
-1. PWA über eine HTTPS-Adresse in Safari öffnen.
-2. Teilen antippen.
-3. „Zum Home-Bildschirm“ wählen.
-4. „Hinzufügen“ bestätigen.
+Nach dem Deployment öffne die Website einmal. Beim ersten Start werden vorhandene lokale Termine und Fotos dieses Browsers in Supabase übernommen. Danach greifen alle Geräte auf den gemeinsamen Stand zu. Falls die erste Übernahme nicht gelingt, prüfe die Supabase-Konfiguration und lade die Seite erneut.
 
-## Kostenlos hosten
-Das Projekt kann als statische Website z. B. mit GitHub Pages veröffentlicht werden. Danach ist die HTTPS-Adresse auf mehreren Geräten erreichbar.
+## 4. Teilen
+Teile dieselbe GitHub-Pages-Adresse. Änderungen werden ungefähr alle 8 Sekunden von anderen geöffneten Geräten abgeholt. Neue Termine und Foto-Uploads werden sofort in die gemeinsame Datenbank geschrieben.
 
-## Daten auf weitere Geräte übertragen
-Die Daten werden absichtlich lokal im jeweiligen Browser gespeichert. Auf dem ersten Gerät unter „Daten exportieren“ ein Backup erstellen und dieses auf dem anderen Gerät importieren. Automatische Synchronisierung zwischen Geräten ist in dieser ersten Version nicht enthalten.
-
-## Bekannte PWA-Grenzen auf iOS
-- Kein natives iOS-Home-Screen-Widget.
-- Countdown aktualisiert sich zuverlässig während die PWA geöffnet ist; iOS kann Hintergrundaktivität und Timer pausieren.
-- Fotos und Termine bleiben lokal auf dem Gerät; Browserdaten sollten nicht gelöscht werden.
+## Hinweise
+- Der erste Start mit leerer Supabase-Datenbank übernimmt die lokalen Daten des Geräts, das zuerst öffnet. Falls mehrere Geräte alte lokale Daten haben, entscheide vorher, welches Gerät den maßgeblichen Stand enthält.
+- Änderungen an derselben Datenliste zur exakt gleichen Zeit können sich überschreiben (einfaches gemeinsames Datenmodell, kein kollaborativer Konfliktabgleich).
+- Kostenlose Supabase-Projekte haben Nutzungs- und Speicherlimits; Fotos werden als JPEG bis max. 1600 px gespeichert.
+- Das bisherige PWA-Verhalten bleibt bestehen: iOS kann Hintergrundaktivitäten pausieren; ein natives iPhone-Widget ist nicht enthalten.
